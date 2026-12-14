@@ -310,9 +310,9 @@ public class NativoBidderTest extends VertxTest {
     }
 
     @Test
-    public void makeBidsShouldReturnAudioBidWhenMtypeIsAudio() throws JsonProcessingException {
+    public void makeBidsShouldReturnBidTypeFromImpWhenMtypeIsAudio() throws JsonProcessingException {
         // given
-        final BidRequest bidRequest = givenBidRequest(imp -> imp.id("imp1"));
+        final BidRequest bidRequest = givenBidRequest(imp -> imp.id("imp1").video(Video.builder().build()));
         final Bid bid = givenBid("bid1", "imp1", 3);
         final BidderCall<BidRequest> httpCall = givenHttpCall(bidRequest, givenBidResponse(singletonList(bid)));
 
@@ -321,7 +321,7 @@ public class NativoBidderTest extends VertxTest {
 
         // then
         assertThat(result.getErrors()).isEmpty();
-        assertThat(result.getValue()).containsExactly(BidderBid.of(bid, BidType.audio, "USD"));
+        assertThat(result.getValue()).containsExactly(BidderBid.of(bid, BidType.video, "USD"));
     }
 
     @Test
